@@ -5,6 +5,7 @@ Before each implementation:
 - Project's name is BlockNotes
 - Read the project's structure to match the planned modification with it;
 - Read the `app/globals.css` variables to match the planned modification with it;
+- Match the planned modification with the Compound Component pattern;
 
 ## Project Structure
 
