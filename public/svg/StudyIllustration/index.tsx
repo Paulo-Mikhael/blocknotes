@@ -4,7 +4,7 @@ export default function StudyIllustration() {
       aria-hidden="true"
       viewBox="0 0 330 260"
       fill="none"
-      className="h-auto w-full max-w-[350px]"
+      className="h-auto w-full max-w-87.5"
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>

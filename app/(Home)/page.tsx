@@ -1,11 +1,12 @@
-import GoogleMark from "@/public/svg/GoogleMark";
 import StudyIllustration from "@/public/svg/StudyIllustration";
+import AccountCreationForm from "./UI/account-creation-form";
+import GoogleSignInButton from "./UI/google-sign-in-button";
 
 export default function Home() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-background p-3 text-foreground sm:p-6">
       <div
-        className="grid min-h-[min(760px,calc(100vh-24px))] w-full max-w-[1120px] overflow-hidden rounded-panel border border-surface/80 shadow-panel sm:min-h-[610px] sm:grid-cols-[1.05fr_0.95fr]"
+        className="grid min-h-[min(760px,calc(100vh-24px))] w-full max-w-280 overflow-hidden rounded-panel border border-surface/80 shadow-panel sm:min-h-152.5 sm:grid-cols-[1.05fr_0.95fr]"
         style={{ background: "var(--background-gradient)" }}
       >
         <section className="flex flex-col px-7 pb-0 pt-7 sm:px-10 sm:pb-8 sm:pt-10 lg:px-12 lg:pt-12">
@@ -47,16 +48,26 @@ export default function Home() {
               Entrar na sua conta
             </h2>
             <p className="mt-2 max-w-[320px] text-[14px] leading-6 text-foreground-muted sm:text-[15px]">
-              Faça login com sua conta Google para começar a usar o StudyNote.
+              Faça login com sua conta Google para começar a usar o BlockNotes.
             </p>
 
-            <button
-              type="button"
-              className="mt-7 flex h-[52px] w-full items-center justify-center gap-3 rounded-control bg-primary px-4 text-[14px] font-medium text-primary-contrast shadow-primary transition hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              <GoogleMark />
-              Entrar com Google
-            </button>
+            <div className="mt-6 flex items-center gap-3 text-center text-xs font-medium text-foreground-muted">
+              <span aria-hidden="true" className="h-px flex-1 bg-border" />
+              <span className="block">Para uma melhor experiência</span>
+              <span aria-hidden="true" className="h-px flex-1 bg-border" />
+            </div>
+
+            <GoogleSignInButton />
+
+            <div className="mt-6 flex items-center gap-3 text-center text-xs font-medium text-foreground-muted">
+              <span aria-hidden="true" className="h-px flex-1 bg-border" />
+              <span className="block">
+                Para criar anotações sem sincronização
+              </span>
+              <span aria-hidden="true" className="h-px flex-1 bg-border" />
+            </div>
+
+            <AccountCreationForm />
 
             <p className="mt-8 text-[12px] leading-6 text-foreground-subtle">
               Ao continuar, você concorda com nossos

@@ -11,9 +11,9 @@ Before each implementation:
 - This file ins't to describe each file, is to describe what kind of files is in that folder, or project directly related files.
 ```plaintext
 > Example:
-├── public
+├── public/
 │   ├── Description: Stores the project's public images files
-│   └── svg
+│   └── svg/
 │       └── Description: Stores the project's public svg files
 └── README.md
        └── Description: Project's README file
@@ -25,6 +25,7 @@ tsconfig.json => AUto generated, it makes my project work, but it doesn't need t
 
 ### Rules
 - In each project's structure modification, modify this file to match the new structure;
+- Instead specific descriptions like "Contains reusable Form and Button components", make it generic because it will change, like "Contains reusable UI components"
 
 #### Ignored Files and Folders
 Type: `auto generated files and folders`; <br/>
@@ -32,12 +33,20 @@ Names: `.next/`;`node_modules/`;
 
 <!-- Project structure tree -->
 ```plaintext
-├── app
-│   └── Description: Contains the Next.js app routes, shared layout, global styles, and favicon
-├── public
-│   └── Description: Contains public assets and reusable SVG artwork
-│       └── svg
-│           └── Description: Contains SVG React components used by the app
+├── app/
+│   ├── Description: Contains the Next.js app routes, shared layout, global styles, and favicon
+│   ├──  src/
+│   │   ├── Description: Contains application source code shared by the routes
+│   │   └── components/
+│   │       └── Description: Contains reusable UI components
+│   └── (Home)/
+│       ├── Description: Initial page, name between parentheses to be acessed by '/'
+│       └── UI/
+│           └── Description: Contains application source code shared by the routes
+├── public/
+│   ├── Description: Contains public assets and reusable SVG artwork
+│   └── svg/
+│       └── Description: Contains SVG React components used by the app
 ├── README.md
 │   └── Description: Project documentation
 └── package.json
