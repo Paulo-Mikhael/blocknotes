@@ -2,6 +2,7 @@
 
 # Main rules
 Before each implementation:
+- Project's name is BlockNotes
 - Read the project's structure to match the planned modification with it;
 - Read the `app/globals.css` variables to match the planned modification with it;
 
@@ -35,14 +36,18 @@ Names: `.next/`;`node_modules/`;
 ```plaintext
 ├── app/
 │   ├── Description: Contains the Next.js app routes, shared layout, global styles, and favicon
-│   ├──  src/
-│   │   ├── Description: Contains application source code shared by the routes
-│   │   └── components/
-│   │       └── Description: Contains reusable UI components
-│   └── (Home)/
-│       ├── Description: Initial page, name between parentheses to be acessed by '/'
-│       └── UI/
-│           └── Description: Contains application source code shared by the routes
+│   ├── (Home)/
+│   │   ├── Description: Route group for the home page, served at '/'
+│   │   └── UI/
+│   │       └── Description: Contains reusable UI components for the home page
+│   ├── dashboard/
+│   │   ├── Description: Contains the dashboard route served at '/dashboard'
+│   │   └── UI/
+│   │       └── Description: Contains reusable dashboard UI components
+│   └── src/
+│       ├── Description: Contains application source code shared by the routes
+│       └── components/
+│           └── Description: Contains reusable UI components
 ├── public/
 │   ├── Description: Contains public assets and reusable SVG artwork
 │   └── svg/

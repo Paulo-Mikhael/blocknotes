@@ -1,8 +1,9 @@
 import type { ButtonHTMLAttributes } from "react";
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "size"> & {
   variant?: "primary" | "secondary";
-  size?: "default" | "large";
+  size?: "small" | "default" | "large";
+  fullWidth?: boolean;
 };
 
 const buttonVariants = {
@@ -13,6 +14,7 @@ const buttonVariants = {
 };
 
 const buttonSizes = {
+  small: "h-9",
   default: "h-11",
   large: "h-[52px]",
 };
@@ -20,6 +22,7 @@ const buttonSizes = {
 export default function Button({
   variant = "primary",
   size = "default",
+  fullWidth = true,
   className = "",
   type = "button",
   ...props
@@ -27,7 +30,7 @@ export default function Button({
   return (
     <button
       type={type}
-      className={`flex cursor-pointer ${buttonSizes[size]} w-full items-center justify-center rounded-control px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${buttonVariants[variant]} ${className}`}
+      className={`flex cursor-pointer ${buttonSizes[size]} ${fullWidth ? "w-full" : "w-fit"} items-center justify-center rounded-control px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${buttonVariants[variant]} ${className}`}
       {...props}
     />
   );
