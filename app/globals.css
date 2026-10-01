@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-family-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-family-mono:
+    var(--font-geist-mono), "SFMono-Regular", Consolas, monospace;
+
+  /* Brand and text colors */
+  --primary: #2164e8;
+  --primary-hover: #1557d5;
+  --primary-soft: #e9efff;
+  --primary-contrast: #ffffff;
+  --foreground: #15213b;
+  --foreground-muted: #556581;
+  --foreground-subtle: #8a96ab;
+
+  /* Surfaces and borders */
+  --background: #f4f6fc;
+  --background-soft: #edf1fc;
+  --surface: #ffffff;
+  --surface-muted: #f7f8fc;
+  --border: #e4e9f4;
+  --border-strong: #cfd8ea;
+
+  /* Feedback and illustration accents */
+  --success: #34a853;
+  --warning: #fbbc05;
+  --error: #ea4335;
+  --illustration-blue: #b9c9ff;
+  --illustration-lavender: #d4deff;
+
+  /* Reusable effects */
+  --background-gradient: radial-gradient(
+    ellipse at 28% 46%,
+    #f5f7ff 0%,
+    #edf1fc 54%,
+    #e9eefb 100%
+  );
+  --control-radius: 0.6875rem;
+  --card-radius: 1.125rem;
+  --panel-radius: 1.75rem;
+  --elevation-card: 0 8px 30px rgb(39 60 115 / 3.5%);
+  --elevation-panel: 0 24px 80px rgb(48 70 130 / 8%);
+  --elevation-primary: 0 5px 12px rgb(32 99 230 / 18%);
+}
+
+@theme inline {
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-background: var(--background);
+  --color-background-soft: var(--background-soft);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-illustration-blue: var(--illustration-blue);
+  --color-illustration-lavender: var(--illustration-lavender);
+
+  --radius-control: var(--control-radius);
+  --radius-card: var(--card-radius);
+  --radius-panel: var(--panel-radius);
+  --shadow-card: var(--elevation-card);
+  --shadow-panel: var(--elevation-panel);
+  --shadow-primary: var(--elevation-primary);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-family-sans);
+}

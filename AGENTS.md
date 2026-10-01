@@ -1,0 +1,50 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+# Main rules
+Before each implementation:
+- Read the project's structure to match the planned modification with it;
+- Read the `app/globals.css` variables to match the planned modification with it;
+
+## Project Structure
+
+### Purpose
+- This file ins't to describe each file, is to describe what kind of files is in that folder, or project directly related files.
+```plaintext
+> Example:
+├── public
+│   ├── Description: Stores the project's public images files
+│   └── svg
+│       └── Description: Stores the project's public svg files
+└── README.md
+       └── Description: Project's README file
+
+> Difference between files like README.md and tsconfig.json:
+README.md => Written by me, it describes my project (directly related);
+tsconfig.json => AUto generated, it makes my project work, but it doesn't need to be documented as project structure.
+```
+
+### Rules
+- In each project's structure modification, modify this file to match the new structure;
+
+#### Ignored Files and Folders
+Type: `auto generated files and folders`; <br/>
+Names: `.next/`;`node_modules/`;
+
+<!-- Project structure tree -->
+```plaintext
+├── app
+│   └── Description: Contains the Next.js app routes, shared layout, global styles, and favicon
+├── public
+│   └── Description: Contains public assets and reusable SVG artwork
+│       └── svg
+│           └── Description: Contains SVG React components used by the app
+├── README.md
+│   └── Description: Project documentation
+└── package.json
+    └── Description: Project metadata, scripts, and dependencies
+```
+
+## Design Pattern
+> Compound Components
+
+<!-- END:nextjs-agent-rules -->
