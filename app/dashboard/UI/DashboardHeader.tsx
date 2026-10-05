@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { DashboardIcon } from "./DashboardIcon";
 
 export default function DashboardHeader() {
   return (
     <header className="flex h-[68px] items-center justify-between gap-4 border-b border-border bg-surface px-5 sm:px-7 xl:px-9">
-      <a
+      <Link
         href="/dashboard"
         className="flex items-center gap-2 text-sm font-bold md:hidden"
       >
@@ -11,7 +12,7 @@ export default function DashboardHeader() {
           ✎
         </span>
         StudyNote
-      </a>
+      </Link>
       <label className="ml-auto flex h-9 w-full max-w-[360px] items-center gap-2 rounded-control border border-border bg-surface px-3 text-foreground-subtle focus-within:border-primary">
         <DashboardIcon name="search" size={16} />
         <input

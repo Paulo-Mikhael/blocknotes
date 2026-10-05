@@ -1,47 +1,11 @@
-import Button from "../src/components/button";
+import Link from "next/link";
 import DashboardSidebar from "./UI/DashboardSidebar";
 import DashboardHeader from "./UI/DashboardHeader";
 import DashboardCourseCard from "./UI/DashboardCourseCard";
 import DashboardActivityRow from "./UI/DashboardActivityRow";
 import DashboardScheduleRow from "./UI/DashboardScheduleRow";
 import { DashboardIcon, type DashboardIconName } from "./UI/DashboardIcon";
-
-const courses: {
-  name: string;
-  notes: number;
-  last: string;
-  icon: DashboardIconName;
-  tone: "blue" | "purple" | "teal" | "green";
-}[] = [
-  {
-    name: "Banco de Dados",
-    notes: 6,
-    last: "Hoje",
-    icon: "database",
-    tone: "blue",
-  },
-  {
-    name: "Engenharia de Software",
-    notes: 4,
-    last: "ontem",
-    icon: "code",
-    tone: "purple",
-  },
-  {
-    name: "Programação Web",
-    notes: 3,
-    last: "29/09",
-    icon: "web",
-    tone: "teal",
-  },
-  {
-    name: "Sistemas Operacionais",
-    notes: 2,
-    last: "27/09",
-    icon: "chart",
-    tone: "green",
-  },
-];
+import { dashboardCourses } from "./UI/dashboard-data";
 
 const activities: {
   title: string;
@@ -129,26 +93,25 @@ export default function DashboardPage() {
                   Minhas Anotações
                 </h2>
                 <div className="flex items-center gap-3 sm:gap-5">
-                  <a
-                    href="#courses"
+                  <Link
+                    href="/dashboard/notebooks"
                     className="text-[11px] font-medium text-primary hover:underline"
                   >
                     Ver todas
-                  </a>
-                  <Button
-                    size="small"
-                    fullWidth={false}
-                    className="gap-1.5 rounded-full px-3 text-[11px]"
+                  </Link>
+                  <Link
+                    href="/notebook"
+                    className="flex h-9 w-fit items-center justify-center gap-1.5 rounded-full bg-primary px-3 text-[11px] font-semibold text-primary-contrast shadow-primary transition hover:bg-primary-hover"
                   >
                     <DashboardIcon name="plus" size={15} /> Nova Anotação
-                  </Button>
+                  </Link>
                 </div>
               </div>
               <div
                 id="courses"
                 className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
               >
-                {courses.map((course) => (
+                {dashboardCourses.map((course) => (
                   <DashboardCourseCard key={course.name} href="#course">
                     <DashboardCourseCard.Icon
                       name={course.icon}
@@ -174,12 +137,12 @@ export default function DashboardPage() {
                   >
                     Próximas atividades
                   </h2>
-                  <a
+                  <Link
                     href="#activities"
                     className="text-[11px] font-medium text-primary hover:underline"
                   >
                     Ver todas
-                  </a>
+                  </Link>
                 </div>
                 <div
                   id="activities"

@@ -2,6 +2,7 @@ import type {
   AnchorHTMLAttributes,
   HTMLAttributes,
 } from "react";
+import Link from "next/link";
 import {
   DashboardIcon,
   type DashboardIconName,
@@ -23,13 +24,13 @@ function CourseCardRoot({
   ...props
 }: AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
-    <a
+    <Link
       href={href}
       className={`block rounded-card border border-border bg-surface p-3 transition hover:-translate-y-0.5 hover:shadow-card sm:p-3.5 ${className}`}
       {...props}
     >
       {children}
-    </a>
+    </Link>
   );
 }
 

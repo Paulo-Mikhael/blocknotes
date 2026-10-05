@@ -1,3 +1,4 @@
+import Link from "next/link";
 import StudyIllustration from "@/public/svg/StudyIllustration";
 import AccountCreationForm from "./UI/account-creation-form";
 import GoogleSignInButton from "./UI/google-sign-in-button";
@@ -10,7 +11,7 @@ export default function Home() {
         style={{ background: "var(--background-gradient)" }}
       >
         <section className="flex flex-col px-7 pb-0 pt-7 sm:px-10 sm:pb-8 sm:pt-10 lg:px-12 lg:pt-12">
-          <a
+          <Link
             href="#home"
             className="inline-flex w-fit items-center gap-2.5 text-[19px] font-bold tracking-[-0.04em] text-foreground"
             aria-label="StudyNote home"
@@ -19,7 +20,7 @@ export default function Home() {
               ✎
             </span>
             BlockNotes
-          </a>
+          </Link>
 
           <div className="mt-11 max-w-[430px] sm:mt-14 lg:mt-[66px]">
             <h1 className="text-[29px] font-semibold leading-[1.32] tracking-[-0.045em] sm:text-[32px] lg:text-[36px]">
@@ -72,19 +73,19 @@ export default function Home() {
             <p className="mt-8 text-[12px] leading-6 text-foreground-subtle">
               Ao continuar, você concorda com nossos
               <br className="hidden sm:block" />
-              <a
+              <Link
                 href="#termos"
                 className="font-medium text-primary underline underline-offset-2 hover:text-primary-hover"
               >
                 Termos de Uso
-              </a>
+              </Link>
               {" e "}
-              <a
+              <Link
                 href="#privacidade"
                 className="font-medium text-primary underline underline-offset-2 hover:text-primary-hover"
               >
                 Política de Privacidade
-              </a>
+              </Link>
               .
             </p>
           </div>

@@ -6,6 +6,8 @@ Before each implementation:
 - Read the project's structure to match the planned modification with it;
 - Read the `app/globals.css` variables to match the planned modification with it;
 - Match the planned modification with the Compound Component pattern;
+- Use next `<Link />` instead `<a />`
+- Buttons must have "cursor-pointer" tailwindcss class
 
 ## Project Structure
 
@@ -43,14 +45,38 @@ Names: `.next/`;`node_modules/`;
 │   │       └── Description: Contains reusable UI components for the home page
 │   ├── dashboard/
 │   │   ├── Description: Contains the dashboard route served at '/dashboard'
+│   │   ├── notebooks/
+│   │   │   └── Description: Contains the notebooks route served at '/dashboard/notebooks'
 │   │   └── UI/
 │   │       └── Description: Contains reusable dashboard UI components
+│   ├── notebook/
+│   │   ├── Description: Contains the notebook editor route served at '/notebook'
+│   │   ├── blocks/
+│   │   │   ├── Description: Contains reusable UI components for notebook blocks
+│   │   │   ├── add-block/
+│   │   │   │   └── Description: Contains reusable notebook block UI components
+│   │   │   ├── callout/
+│   │   │   │   └── Description: Contains reusable notebook block UI components
+│   │   │   ├── date/
+│   │   │   │   └── Description: Contains reusable notebook block UI components
+│   │   │   ├── diagram/
+│   │   │   │   └── Description: Contains reusable notebook block UI components
+│   │   │   ├── text/
+│   │   │   │   └── Description: Contains reusable notebook block UI components
+│   │   │   └── title/
+│   │   │       └── Description: Contains reusable notebook block UI components
+│   │   └── UI/
+│   │       └── Description: Contains reusable notebook UI components
 │   └── src/
 │       ├── Description: Contains application source code shared by the routes
+│       ├── hooks/
+│       │   └── Description: Contains reusable application hooks
 │       └── components/
 │           └── Description: Contains reusable UI components
 ├── public/
 │   ├── Description: Contains public assets and reusable SVG artwork
+│   ├── notebook-paper.png
+│   │   └── Description: Notebook background image used by the notebook editor
 │   └── svg/
 │       └── Description: Contains SVG React components used by the app
 ├── README.md

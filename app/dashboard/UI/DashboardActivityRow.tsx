@@ -2,6 +2,7 @@ import type {
   AnchorHTMLAttributes,
   HTMLAttributes,
 } from "react";
+import Link from "next/link";
 import {
   DashboardIcon,
   type DashboardIconName,
@@ -22,13 +23,13 @@ function ActivityRowRoot({
   ...props
 }: AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
-    <a
+    <Link
       href={href}
       className={`flex min-h-[59px] items-center gap-3 border-t border-border px-3.5 py-2.5 transition first:border-t-0 hover:bg-surface-muted ${className}`}
       {...props}
     >
       {children}
-    </a>
+    </Link>
   );
 }
 
