@@ -1,85 +1,134 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light;
+  /* Cores principais */
+  --main-color: #2563eb;
+  --main-color-hover: #1d4ed8;
+  --main-color-light: #eff4ff;
+  --main-color-active: #dbeafe;
 
-  /* Typography */
-  --font-family-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-  --font-family-mono:
-    var(--font-geist-mono), "SFMono-Regular", Consolas, monospace;
+  /* Fundos */
+  --background-color: #ffffff;
+  --background-secondary: #f8fafc;
+  --sidebar-background: #f5f8fc;
+  --card-background: #ffffff;
+  --hover-background: #f1f5f9;
 
-  /* Brand and text colors */
-  --primary: #2164e8;
-  --primary-hover: #1557d5;
-  --primary-soft: #e9efff;
-  --primary-contrast: #ffffff;
-  --foreground: #15213b;
-  --foreground-muted: #556581;
-  --foreground-subtle: #8a96ab;
+  /* Textos */
+  --text-color: #172b4d;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
 
-  /* Surfaces and borders */
-  --background: #f4f6fc;
-  --background-soft: #edf1fc;
-  --surface: #ffffff;
-  --surface-muted: #f7f8fc;
-  --border: #e4e9f4;
-  --border-strong: #cfd8ea;
+  /* Bordas */
+  --border-color: #e5ecf5;
+  --border-color-hover: #cbd5e1;
+  --divider-color: #edf2f7;
 
-  /* Feedback and illustration accents */
-  --success: #34a853;
-  --warning: #fbbc05;
-  --error: #ea4335;
-  --illustration-blue: #b9c9ff;
-  --illustration-lavender: #d4deff;
+  /* Botões */
+  --button-primary-background: #2563eb;
+  --button-primary-hover: #1d4ed8;
+  --button-primary-text: #ffffff;
 
-  /* Reusable effects */
-  --background-gradient: radial-gradient(
-    ellipse at 28% 46%,
-    #f5f7ff 0%,
-    #edf1fc 54%,
-    #e9eefb 100%
-  );
-  --control-radius: 0.6875rem;
-  --card-radius: 1.125rem;
-  --panel-radius: 1.75rem;
-  --elevation-card: 0 8px 30px rgb(39 60 115 / 3.5%);
-  --elevation-panel: 0 24px 80px rgb(48 70 130 / 8%);
-  --elevation-primary: 0 5px 12px rgb(32 99 230 / 18%);
+  --button-secondary-background: #ffffff;
+  --button-secondary-hover: #f1f5f9;
+  --button-secondary-text: #2563eb;
+
+  /* Navegação */
+  --nav-text-color: #475569;
+  --nav-hover-background: #eaf0fc;
+  --nav-active-background: #e4ecfc;
+  --nav-active-color: #2563eb;
+
+  /* Ícones */
+  --icon-color: #64748b;
+  --icon-primary-color: #2563eb;
+  --icon-background: #eff4ff;
+
+  /* Estados */
+  --success-color: #16a34a;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  --info-color: #0ea5e9;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgb(15 23 42 / 5%);
+  --shadow-md: 0 4px 12px rgb(15 23 42 / 6%);
+
+  /* Bordas arredondadas */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
 }
 
 @theme inline {
-  --font-sans: var(--font-family-sans);
-  --font-mono: var(--font-family-mono);
+  /* Cores principais */
+  --color-main: var(--main-color);
+  --color-main-hover: var(--main-color-hover);
+  --color-main-light: var(--main-color-light);
+  --color-main-active: var(--main-color-active);
 
-  --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
-  --color-primary-soft: var(--primary-soft);
-  --color-primary-contrast: var(--primary-contrast);
-  --color-foreground: var(--foreground);
-  --color-foreground-muted: var(--foreground-muted);
-  --color-foreground-subtle: var(--foreground-subtle);
-  --color-background: var(--background);
-  --color-background-soft: var(--background-soft);
-  --color-surface: var(--surface);
-  --color-surface-muted: var(--surface-muted);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-error: var(--error);
-  --color-illustration-blue: var(--illustration-blue);
-  --color-illustration-lavender: var(--illustration-lavender);
+  /* Fundos */
+  --color-background: var(--background-color);
+  --color-background-secondary: var(--background-secondary);
+  --color-sidebar: var(--sidebar-background);
+  --color-card: var(--card-background);
+  --color-hover: var(--hover-background);
 
-  --radius-control: var(--control-radius);
-  --radius-card: var(--card-radius);
-  --radius-panel: var(--panel-radius);
-  --shadow-card: var(--elevation-card);
-  --shadow-panel: var(--elevation-panel);
-  --shadow-primary: var(--elevation-primary);
+  /* Textos */
+  --color-text: var(--text-color);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+
+  /* Bordas */
+  --color-border-default: var(--border-color);
+  --color-border-hover: var(--border-color-hover);
+  --color-divider: var(--divider-color);
+
+  /* Botões */
+  --color-button-primary: var(--button-primary-background);
+  --color-button-primary-hover: var(--button-primary-hover);
+  --color-button-primary-text: var(--button-primary-text);
+
+  --color-button-secondary: var(--button-secondary-background);
+  --color-button-secondary-hover: var(--button-secondary-hover);
+  --color-button-secondary-text: var(--button-secondary-text);
+
+  /* Navegação */
+  --color-nav-text: var(--nav-text-color);
+  --color-nav-hover: var(--nav-hover-background);
+  --color-nav-active: var(--nav-active-background);
+  --color-nav-active-text: var(--nav-active-color);
+
+  /* Ícones */
+  --color-icon: var(--icon-color);
+  --color-icon-primary: var(--icon-primary-color);
+  --color-icon-background: var(--icon-background);
+
+  /* Estados */
+  --color-success: var(--success-color);
+  --color-warning: var(--warning-color);
+  --color-error: var(--error-color);
+  --color-info: var(--info-color);
+
+  /* Sombras */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+
+  /* Bordas arredondadas */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+}
+
+@media (prefers-color-scheme: dark) {
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-family-sans);
+  font-family: Arial, Helvetica, sans-serif;
 }
