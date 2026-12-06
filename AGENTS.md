@@ -9,6 +9,7 @@ Before each implementation:
 - Read the project's structure to match the planned modification with the pattern;
 - Read the `app/globals.css` variables to match the planned modification with it;
 - Match the planned modification with the Compound Component pattern;
+- The pages files must have only one component, if it is necessary to be created another components, it has to be in a 'UI' folder
 - Use next `<Link />` instead `<a />`
 - Buttons must have "cursor-pointer" tailwindcss class
 - SVG images must be in public/svg/{svg name}/
@@ -50,7 +51,34 @@ Names: `.next/`;`node_modules/`;
 <!-- Project structure tree -->
 
 ```plaintext
-
+├── app/
+│   ├── Description: Stores the Next.js application routes, layout, and global styles
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── (Home)/
+│       ├── page.tsx
+│       └── UI/
+│           ├── Brand.tsx
+│           ├── GoogleSignInCard.tsx
+│           ├── IntroPanel.tsx
+│           └── SignInForm.tsx
+├── components/
+│   ├── Button.tsx
+│   └── TextField.tsx
+├── public/
+│   ├── Description: Stores static assets served by the application
+│   ├── notebook-paper.png
+│   └── svg/
+│       ├── Description: Stores SVG assets and components
+│       ├── BlockNotesMark/
+│       │   └── index.tsx
+│       ├── GoogleMark/
+│       │   └── index.tsx
+│       └── StudyIllustration/
+│           └── index.tsx
+├── AGENTS.md
+└── README.md
 ```
 
 <!-- END:nextjs-agent-rules -->

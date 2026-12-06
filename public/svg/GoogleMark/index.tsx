@@ -3,7 +3,7 @@ export default function GoogleMark() {
     <svg
       aria-hidden="true"
       viewBox="0 0 48 48"
-      className="size-8"
+      className="size-5"
       xmlns="http://www.w3.org/2000/svg"
     >
       <circle cx="24" cy="24" r="24" fill="white" />
