@@ -1,10 +1,12 @@
-# BlockNotes
+# [BlockNotes](https://blocknotes-beta.vercel.app)
 
 ## Sobre
 
 O BlockNotes é uma aplicação para organizar anotações e atividades de estudo, com uma interface preparada para integrar recursos do Google.
 
-Atualmente, o projeto inclui uma página inicial com formulário de acesso e opção visual de entrada com Google, além de um dashboard com turmas, atividades próximas, agenda diária e uma janela pesquisável para consultar todas as turmas. As telas são protótipos de interface; autenticação, integrações e dados dinâmicos ainda não estão conectados.
+Atualmente, o projeto inclui uma página inicial com formulário de acesso e opção visual de entrada com Google; um dashboard com turmas, atividades próximas, agenda diária e uma janela pesquisável para consultar todas as turmas; e uma página de caderno com navegação entre páginas, área de escrita sobre o papel ilustrado e uma barra de ferramentas.
+
+As telas são protótipos de interface. Autenticação, integrações, persistência das anotações e dados dinâmicos ainda não estão conectados.
 
 ## Tecnologias
 

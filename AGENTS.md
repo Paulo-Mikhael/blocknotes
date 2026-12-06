@@ -198,6 +198,10 @@ This section maps the **purpose of each directory and key project-authored file*
 │       ├── Description: Dashboard route and page entry
 │       └── UI/
 │           └── Description: Contains reusable UI components scoped to the Dashboard route
+│   └── notebook/
+│       ├── Description: Notebook route and page entry
+│       └── UI/
+│           └── Description: Contains reusable UI components scoped to the Notebook route
 ├── components/
 │   └── Description: Contains shared, reusable UI components used across the application
 ├── public/

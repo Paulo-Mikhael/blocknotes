@@ -11,10 +11,10 @@ import {
 import BlockNotesMark from "@/public/svg/BlockNotesMark";
 
 const primaryNavigation = [
-  { label: "Início", href: "#inicio", icon: Home, active: true },
-  { label: "Minhas turmas", href: "#turmas", icon: PanelsTopLeft },
-  { label: "Calendário", href: "#agenda", icon: CalendarDays },
-  { label: "Pesquisar", href: "#atividades", icon: FileSearch },
+  { label: "Início", href: "/dashboard#inicio", icon: Home, active: true },
+  { label: "Minhas turmas", href: "/dashboard#turmas", icon: PanelsTopLeft },
+  { label: "Calendário", href: "/dashboard#agenda", icon: CalendarDays },
+  { label: "Pesquisar", href: "/dashboard#atividades", icon: FileSearch },
 ];
 
 const integrations = [
@@ -27,7 +27,7 @@ export default function DashboardSidebar() {
   return (
     <aside className="z-10 flex w-full shrink-0 flex-col border-b border-border-default bg-sidebar md:fixed md:inset-y-0 md:left-0 md:w-[218px] md:border-r md:border-b-0">
       <Link
-        href="#inicio"
+        href="/dashboard"
         className="flex h-[62px] shrink-0 items-center gap-2.5 px-5 text-[15px] font-bold tracking-[-0.03em] text-text"
       >
         <span className="grid size-7 place-items-center rounded-[8px] bg-main text-white shadow-sm">
@@ -65,7 +65,7 @@ export default function DashboardSidebar() {
           {integrations.map(({ label, icon: Icon, color }) => (
             <li key={label}>
               <Link
-                href="#integracoes"
+                href="/dashboard#integracoes"
                 className="flex items-center gap-3 rounded-[8px] px-3 py-2 text-[12px] text-nav-text transition-colors hover:bg-nav-hover"
               >
                 <Icon aria-hidden="true" className={`size-4 shrink-0 ${color}`} />
