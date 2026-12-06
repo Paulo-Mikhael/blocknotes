@@ -16,6 +16,12 @@ Before writing or modifying any code, always:
 - **Interactive Buttons:** Every `<button>` or button-like interactive element must include the `cursor-pointer` Tailwind CSS class.
 - **SVG Assets:** Store all SVG files inside `public/svg/{svg-name}/` using clean, consistent naming.
 
+## 4. Post-Implementation Documentation (Final Step — Mandatory)
+As the **very last action** at the end of every prompt/implementation, create or update `README.md` written in **Portuguese** (`pt-BR`), ensuring it contains and reflects the latest state of these sections:
+- `## Sobre` — Overview of the BlockNotes project, its purpose, and implemented features.
+- `## Tecnologias` — Core technologies, frameworks, and languages used in the project (e.g., Next.js, React, TypeScript, Tailwind CSS). Render items using Markdown badges (e.g., Shields.io); if a badge is not available or cannot be generated for an item, fall back to a standard bulleted list.
+- `## Bibliotecas` — External packages and libraries installed and used in the project (synced with `package.json`). Render items using Markdown badges (e.g., Shields.io); if a badge is not available or cannot be generated for a library, fall back to a standard bulleted list.
+
 ## Design Pattern
 
 ### Core Rules for Compound Components
