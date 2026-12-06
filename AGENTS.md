@@ -163,53 +163,39 @@ export function ExampleUsage() {
 ## Project Structure
 
 ### Purpose
+This section maps the **purpose of each directory and key project-authored file**, not an exhaustive inventory of every individual file.
 
-- This file ins't to describe each file, is to describe what kind of files is in that folder, or project directly related files.
+- **Include:** Directories (with generic, role-based descriptions) and manually authored project files that define architecture, rules, or documentation (e.g., `README.md`, `AGENTS.md`, `globals.css`).
+- **Exclude:** Auto-generated directories, build artifacts, and standard boilerplate config files (e.g., `.next/`, `node_modules/`, `tsconfig.json`, `package-lock.json`, `next.config.*`).
 
-```plaintext
-> Example:
-├── public/
-│   ├── Description: Stores the project's public images files
-│   └── svg/
-│       └── Description: Stores the project's public svg files
-└── README.md
-       └── Description: Project's README file
+### Maintenance Rules
+1. **Keep Synchronized:** Update the tree below whenever directories or key architectural files are added, moved, or removed.
+2. **Use Generic Descriptions:** Describe the *role* of a folder rather than naming specific files or components inside it (e.g., write *"Contains reusable UI components"* instead of *"Contains Form and Button components"*), so descriptions remain valid as files evolve.
 
-> Difference between files like README.md and tsconfig.json:
-README.md => Written by me, it describes my project (directly related);
-tsconfig.json => AUto generated, it makes my project work, but it doesn't need to be documented as project structure.
-```
-
-### Rules
-
-- In each project's structure modification, modify this file to match the new structure;
-- Instead specific descriptions like "Contains reusable Form and Button components" or file names, make it generic because it will change, like "Description: Contains reusable UI components"
-
-#### Ignored Files and Folders
-
-Type: `auto generated files and folders`; <br/>
-Names: `.next/`;`node_modules/`;
+### Ignored Directories & Boilerplate
+- **Build & Dependencies:** `.next/`, `node_modules/`
+- **Standard Configs:** `tsconfig.json`, `package-lock.json`, `postcss.config.*`, `eslint.config.*`
 
 <!-- Project structure tree -->
 
 ```plaintext
 ├── app/
-│   ├── Description: Stores the Next.js application routes, layout, and global styles
+│   ├── Description: Next.js App Router routes, layouts, and global styling
 │   ├── favicon.ico
-│   ├── globals.css
-│   ├── layout.tsx
+│   ├── globals.css          # Global styles and CSS design tokens
+│   ├── layout.tsx           # Root application layout
 │   └── (Home)/
-│       ├── Description: Home Page
+│       ├── Description: Home route group and page entry
 │       └── UI/
-│           └── Description: Contains reusable Home page UI components
+│           └── Description: Contains reusable UI components scoped to the Home route
 ├── components/
-│   └── Description: Contains app's components that will be used
+│   └── Description: Contains shared, reusable UI components used across the application
 ├── public/
-│   ├── Description: Stores static assets served by the application
+│   ├── Description: Stores static assets served directly by the application
 │   └── svg/
-│       └── Description: Stores SVG assets and components
-├── AGENTS.md
-└── README.md
+│       └── Description: Stores SVG assets organized by name
+├── AGENTS.md                # AI assistant rules and implementation guidelines
+└── README.md                # Project overview and documentation
 ```
 
 <!-- BEGIN:nextjs-agent-rules -->
