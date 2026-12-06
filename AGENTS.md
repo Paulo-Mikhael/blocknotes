@@ -184,10 +184,14 @@ This section maps the **purpose of each directory and key project-authored file*
 │   ├── favicon.ico
 │   ├── globals.css          # Global styles and CSS design tokens
 │   ├── layout.tsx           # Root application layout
-│   └── (Home)/
-│       ├── Description: Home route group and page entry
+│   ├── (Home)/
+│   │       ├── Description: Home route group and page entry
+│   │       └── UI/
+│   │           └── Description: Contains reusable UI components scoped to the Home route
+│   └── dashboard/
+│       ├── Description: Dashboard route and page entry
 │       └── UI/
-│           └── Description: Contains reusable UI components scoped to the Home route
+│           └── Description: Contains reusable UI components scoped to the Dashboard route
 ├── components/
 │   └── Description: Contains shared, reusable UI components used across the application
 ├── public/

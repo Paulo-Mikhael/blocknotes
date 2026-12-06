@@ -118,11 +118,10 @@ function TextFieldInput({
   );
 }
 
-interface TextFieldPasswordToggleProps
-  extends Omit<
-    ButtonHTMLAttributes<HTMLButtonElement>,
-    "type" | "aria-label" | "aria-pressed" | "onClick"
-  > {}
+type TextFieldPasswordToggleProps = Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "type" | "aria-label" | "aria-pressed" | "onClick"
+>;
 
 function TextFieldPasswordToggle({
   className = "absolute inset-y-0 right-0 flex cursor-pointer items-center px-3 text-text-muted transition-colors hover:text-text-secondary focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-main",

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Code2, Database, HardDrive, Plus, Settings2 } from "lucide-react";
 import Button from "@/components/Button";
+import AllCoursesDialog from "./AllCoursesDialog";
 
 const courses = [
   {
@@ -46,12 +47,7 @@ export default function CoursesSection() {
           Minhas turmas
         </h2>
         <div className="flex items-center gap-3">
-          <Link
-            href="#turmas"
-            className="hidden text-[11px] font-medium text-main hover:underline sm:inline"
-          >
-            Ver todas
-          </Link>
+          <AllCoursesDialog />
           <Button.Root
             type="button"
             className="flex items-center gap-1.5 rounded-full bg-main px-3.5 py-2 text-[11px] font-medium text-white shadow-sm transition-colors hover:bg-main-hover"
