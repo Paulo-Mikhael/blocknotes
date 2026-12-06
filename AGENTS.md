@@ -1,16 +1,20 @@
-# Main rules
+# BlockNotes — Project Rules & Implementation Guidelines
 
-- Project's name is BlockNotes
+You are working on **BlockNotes**, a Next.js application. Follow these rules strictly for every task and implementation.
 
-Before each implementation:
+## 1. Pre-Implementation Checklist (Mandatory)
+Before writing or modifying any code, always:
+1. **Inspect Project Structure:** Review the existing folders and files to ensure new code matches the project's architecture, naming conventions, and patterns.
+2. **Inspect Theme Variables:** Read `app/globals.css` and use the existing CSS variables / design tokens rather than hardcoding colors, spacing, or typography.
 
-- Read the project's structure to match the planned modification with the pattern;
-- Read the `app/globals.css` variables to match the planned modification with it;
-- Match the planned modification with the Compound Component pattern;
-- The pages files must have only one component, if it is necessary to be created another components, it has to be in a 'UI' folder
-- Use next `<Link />` instead `<a />`
-- Buttons must have "cursor-pointer" tailwindcss class
-- SVG images must be in public/svg/{svg name}/
+## 2. Architecture & Component Rules
+- **Compound Component Pattern:** Design and refactor multi-part UI elements using the Compound Component pattern (sharing state implicitly via React Context and exposing composable sub-components like `Component.Header`, `Component.Item`, etc.) rather than passing bloated prop lists.
+- **Single Component per Page:** Page files (`page.tsx` / `page.jsx`) must export **only one** component (the page itself). Extract any additional or helper components into a dedicated `UI/` folder.
+
+## 3. UI, Routing & Assets Standards
+- **Navigation:** Always use Next.js `<Link />` (`next/link`) for internal navigation—never use raw `<a>` tags.
+- **Interactive Buttons:** Every `<button>` or button-like interactive element must include the `cursor-pointer` Tailwind CSS class.
+- **SVG Assets:** Store all SVG files inside `public/svg/{svg-name}/` using clean, consistent naming.
 
 ## Design Pattern
 
