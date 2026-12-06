@@ -41,7 +41,7 @@ tsconfig.json => AUto generated, it makes my project work, but it doesn't need t
 ### Rules
 
 - In each project's structure modification, modify this file to match the new structure;
-- Instead specific descriptions like "Contains reusable Form and Button components", make it generic because it will change, like "Contains reusable UI components"
+- Instead specific descriptions like "Contains reusable Form and Button components" or file names, make it generic because it will change, like "Description: Contains reusable UI components"
 
 #### Ignored Files and Folders
 
@@ -57,18 +57,14 @@ Names: `.next/`;`node_modules/`;
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── (Home)/
-│       ├── page.tsx
+│       ├── Description: Home Page
 │       └── UI/
-│           ├── Brand.tsx
-│           ├── GoogleSignInCard.tsx
-│           ├── IntroPanel.tsx
-│           └── SignInForm.tsx
+│           └── Description: Contains reusable  Home page UI components
 ├── components/
 │   ├── Button.tsx
 │   └── TextField.tsx
 ├── public/
 │   ├── Description: Stores static assets served by the application
-│   ├── notebook-paper.png
 │   └── svg/
 │       ├── Description: Stores SVG assets and components
 │       ├── BlockNotesMark/
