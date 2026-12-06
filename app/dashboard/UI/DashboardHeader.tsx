@@ -1,4 +1,7 @@
+"use client";
+
 import { Bell, Search } from "lucide-react";
+import Button from "@/components/Button";
 
 export default function DashboardHeader() {
   return (
@@ -17,20 +20,24 @@ export default function DashboardHeader() {
           />
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <button
+          <Button.Root
             type="button"
             aria-label="Notificações"
             className="grid size-9 cursor-pointer place-items-center rounded-full text-icon transition-colors hover:bg-hover"
           >
-            <Bell aria-hidden="true" className="size-[17px]" />
-          </button>
-          <button
+            <Button.Icon>
+              <Bell className="size-[17px]" />
+            </Button.Icon>
+          </Button.Root>
+          <Button.Root
             type="button"
             aria-label="Perfil de Paulo Victor"
             className="grid size-9 cursor-pointer place-items-center rounded-full bg-main-light text-main transition-colors hover:bg-main-active"
           >
-            <span className="text-[10px] font-semibold">PV</span>
-          </button>
+            <Button.Label className="text-[10px] font-semibold">
+              PV
+            </Button.Label>
+          </Button.Root>
         </div>
       </div>
 

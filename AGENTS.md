@@ -14,7 +14,147 @@ Before each implementation:
 
 ## Design Pattern
 
-> Compound Components
+### Core Rules for Compound Components
+1. **Shared Implicit State:** Use React Context (or a well-scoped state provider) inside the parent component so child components can read/update shared state without manual prop drilling.
+2. **Composable Sub-components:** Break complex UI into focused sub-components (e.g., `Root`, `Trigger`, `List`, `Item`, `Panel`) attached to the main component or exported cleanly as a cohesive API.
+3. **Flexible Layout & Ordering:** Allow consumers to arrange, wrap, or omit sub-components freely without forcing rigid config objects or bloated prop lists.
+4. **Clear Error Boundaries / Context Guards:** Throw a descriptive error if a sub-component is rendered outside its parent provider.
+5. **TypeScript Ergonomics:** Properly type the context, sub-components, and component props so autocomplete and inference work seamlessly.
+
+### ❌ Incorrect Example (Prop Explosion & Rigid Structure)
+Avoid passing dozens of props or configuration arrays/objects to control every piece of UI and behavior:
+
+```tsx
+// BAD: Too many props, inflexible layout, hard to extend
+interface TabsProps {
+  items: { id: string; label: string; content: React.ReactNode; disabled?: boolean }[];
+  activeId: string;
+  onChange: (id: string) => void;
+  orientation?: "horizontal" | "vertical";
+  showIcons?: boolean;
+  headerClassName?: string;
+  panelClassName?: string;
+}
+
+export function Tabs({ items, activeId, onChange, orientation = "horizontal" }: TabsProps) {
+  return (
+    <div className={orientation === "vertical" ? "flex gap-4" : "flex flex-col"}>
+      <div role="tablist">
+        {items.map((item) => (
+          <button
+            key={item.id}
+            role="tab"
+            aria-selected={item.id === activeId}
+            disabled={item.disabled}
+            onClick={() => onChange(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+      <div>
+        {items.map((item) =>
+          item.id === activeId ? <div key={item.id}>{item.content}</div> : null
+        )}
+      </div>
+    </div>
+  );
+}
+```
+
+### ✅ Correct Example (Compound Components with Shared Context)
+Share state implicitly via context and let the consumer compose sub-components naturally:
+
+```tsx
+import React, { createContext, useContext, useState } from "react";
+
+interface TabsContextValue {
+  activeTab: string;
+  setActiveTab: (id: string) => void;
+}
+
+const TabsContext = createContext<TabsContextValue null |>(null);
+
+function useTabsContext() {
+  const ctx = useContext(TabsContext);
+  if (!ctx) {
+    throw new Error("Tabs compound components must be used within <Tabs>");
+  }
+  return ctx;
+}
+
+interface TabsProps {
+  defaultValue: string;
+  value?: string;
+  onValueChange?: (value: string) => void;
+  children: React.ReactNode;
+}
+
+function TabsRoot({ defaultValue, value, onValueChange, children }: TabsProps) {
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const activeTab = value ?? internalValue;
+
+  const setActiveTab = (next: string) => {
+    if (value === undefined) {
+      setInternalValue(next);
+    }
+    onValueChange?.(next);
+  };
+
+  return (
+    <TabsContext.Provider activeTab, setActiveTab value="{{">
+      <div>{children}</div>
+    </TabsContext.Provider>
+  );
+}
+
+function TabsList({ children }: { children: React.ReactNode }) {
+  return <div role="tablist">{children}</div>;
+}
+
+function TabsTrigger({ value, children }: { value: string; children: React.ReactNode }) {
+  const { activeTab, setActiveTab } = useTabsContext();
+  const isSelected = activeTab === value;
+
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={isSelected}
+      onClick={() => setActiveTab(value)}
+    >
+      {children}
+    </button>
+  );
+}
+
+function TabsContent({ value, children }: { value: string; children: React.ReactNode }) {
+  const { activeTab } = useTabsContext();
+  if (activeTab !== value) return null;
+  return <div role="tabpanel">{children}</div>;
+}
+
+export const Tabs = Object.assign(TabsRoot, {
+  List: TabsList,
+  Trigger: TabsTrigger,
+  Content: TabsContent,
+});
+
+// Usage: Flexible composition without prop bloat
+export function ExampleUsage() {
+  return (
+    <Tabs defaultValue="account">
+      <Tabs.List>
+        <Tabs.Trigger value="account">Account</Tabs.Trigger>
+        <Tabs.Trigger value="billing">Billing</Tabs.Trigger>
+      </Tabs.List>
+
+      <Tabs.Content value="account">Account settings content</Tabs.Content>
+      <Tabs.Content value="billing">Billing details content</Tabs.Content>
+    </Tabs>
+  );
+}
+```
 
 ## Project Structure
 

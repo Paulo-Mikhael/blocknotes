@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { Code2, Database, HardDrive, Plus, Settings2 } from "lucide-react";
+import Button from "@/components/Button";
 
 const courses = [
   {
@@ -49,13 +52,15 @@ export default function CoursesSection() {
           >
             Ver todas
           </Link>
-          <button
+          <Button.Root
             type="button"
-            className="flex cursor-pointer items-center gap-1.5 rounded-full bg-main px-3.5 py-2 text-[11px] font-medium text-white shadow-sm transition-colors hover:bg-main-hover"
+            className="flex items-center gap-1.5 rounded-full bg-main px-3.5 py-2 text-[11px] font-medium text-white shadow-sm transition-colors hover:bg-main-hover"
           >
-            <Plus aria-hidden="true" className="size-3.5" />
-            Nova turma
-          </button>
+            <Button.Icon>
+              <Plus className="size-3.5" />
+            </Button.Icon>
+            <Button.Label>Nova turma</Button.Label>
+          </Button.Root>
         </div>
       </div>
 
@@ -66,7 +71,9 @@ export default function CoursesSection() {
             href="#atividades"
             className="group rounded-[10px] border border-border-default bg-white p-3.5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-border-hover hover:shadow-md"
           >
-            <span className={`mb-2.5 grid size-9 place-items-center rounded-[9px] ${color}`}>
+            <span
+              className={`mb-2.5 grid size-9 place-items-center rounded-[9px] ${color}`}
+            >
               <Icon aria-hidden="true" className="size-[17px]" />
             </span>
             <span className="block truncate text-[12px] font-semibold text-text group-hover:text-main">

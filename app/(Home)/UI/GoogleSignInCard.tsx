@@ -1,3 +1,5 @@
+"use client";
+
 import GoogleMark from "@/public/svg/GoogleMark";
 import Button from "@/components/Button";
 import SignInForm from "./SignInForm";
@@ -13,10 +15,12 @@ export default function GoogleSignInCard() {
         <span className="h-px flex-1 bg-divider" />
       </div>
 
-      <Button className="mt-0 flex min-h-11 w-full items-center justify-center gap-2 rounded-[8px] border border-border-default bg-white px-4 text-[13px] font-medium text-text-secondary transition-colors hover:border-border-hover hover:bg-background-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main">
-        <GoogleMark />
-        <span>Entrar com Google</span>
-      </Button>
+      <Button.Root className="mt-0 flex min-h-11 w-full items-center justify-center gap-2 rounded-[8px] border border-border-default bg-white px-4 text-[13px] font-medium text-text-secondary transition-colors hover:border-border-hover hover:bg-background-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main">
+        <Button.Icon>
+          <GoogleMark />
+        </Button.Icon>
+        <Button.Label>Entrar com Google</Button.Label>
+      </Button.Root>
       <p className="mt-6 text-[11px] leading-[1.55] text-text-muted">
         Ao continuar, você concorda com nossos{" "}
         <span className="text-main underline underline-offset-2">
